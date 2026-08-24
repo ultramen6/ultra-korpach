@@ -1,2 +1,4 @@
-﻿# disposable TDD scaffolding (own git repo)
+# disposable TDD scaffolding (own git repo)
 testbed/
+# generated runtime paths (machine-specific)
+auto-research-meta/config.local.md

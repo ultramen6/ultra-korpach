@@ -1,11 +1,12 @@
 # Telemetry manifests (derived, read-only toward combat projects)
 
 Combat cells never write for you and never know about you. You derive
-manifests yourself from their standardized traces:
+manifests yourself from their standardized traces, which live under the
+WORKERS ROOT (see `config.local.md`, key `ULTRA_WORKERS`):
 
-- `results.tsv` (format fixed in the skill's board-and-log.md)
-- git history of the run branch `autoresearch/<tag>`
-- task folder statuses (`*.integrated.md` etc.)
+- `<workers-root>/<project-slug>/<tag>-ar/results.tsv`
+- `<workers-root>/<project-slug>/<tag>-ar/tasks/` statuses
+- git history of the run branch `autoresearch/<tag>` (in the project's `.git`)
 
 Write one manifest per reviewed combat run to `telemetry/<project>-<tag>.json`:
 

@@ -36,10 +36,12 @@ granularity defaults, triage guidance, new reference files.
 
 ## Where your evidence comes from
 
-Combat cells leave standardized traces:
+Combat cells write everything under the WORKERS ROOT (resolved value lives in
+`config.local.md` next to this file, key `ULTRA_WORKERS`):
 
-- `<combat-project>/autoresearch/<tag>/results.tsv` — keep/discard/crash ledger
-- `<combat-project>/autoresearch/<tag>/` — task files, git history
+- `<workers-root>/<project-slug>/<tag>-ar/results.tsv` — keep/discard/crash ledger
+- `<workers-root>/<project-slug>/<tag>-ar/` — task files; git history of the
+  `autoresearch/<tag>` branch remains in the project's own `.git`
 - `telemetry/` in THIS workspace — `manifest.json` per reviewed combat run,
   which YOU derive from those traces (see `telemetry/MANIFEST-FORMAT.md`);
   deriving a manifest never touches the combat project.

@@ -33,16 +33,21 @@ worktrees while a deterministic metric decides what survives.
 1. Fill `program.md` from `references/program-template.md` together with the
    human. Every field mandatory; refuse to start without a metric command.
 2. Fresh branch `autoresearch/<tag>` from current default branch.
-3. Create a session goal (round cap from program.md budgets) so the loop
+3. Resolve the WORKERS ROOT (`{{ULTRA_WORKERS}}` is injected by
+   install.ps1/install.sh; if unset, ask the human for one folder and use it).
+   ALL run folders (`<tag>-ar`) and worker worktrees (`<tag>-wt-<k>`) live
+   ONLY under `<root>/<project-slug>/` — never next to the target project.
+4. Create a session goal (round cap from program.md budgets) so the loop
    continues autonomously across rounds.
-4. Run wave 0 exactly as `references/testing-protocol.md` says: guard green +
+5. Run wave 0 exactly as `references/testing-protocol.md` says: guard green +
    baseline row in `results.tsv`, build characterization tests first if the
    goal area is uncovered. Change waves stay locked until then.
 
 ## Pool and board
 
 - Spawn `workers: N` durable background subagents ONCE. Each owns one git
-  worktree (`git worktree add ../<repo>-wt-<k>`) and an area lock.
+  worktree (`git worktree add {{ULTRA_WORKERS}}/<project-slug>/<tag>-wt-<k>`)
+  and an area lock.
 - Decompose zones into task files, `references/board-and-log.md` format:
   ONE reviewable diff, 2–5 minutes, acceptance criteria + verify command,
   status carried in the filename. Claim = rename; conflicts resolve themselves.
@@ -70,6 +75,9 @@ never pause to ask the human "continue?".
 **Violating the letter of these is violating the spirit.**
 
 - Read-only files (the prepare.py analog) are untouchable.
+- Nothing is ever created beside the target project: run folders
+  (`<tag>-ar`) and worktrees (`<tag>-wt-<k>`) live only under the workers
+  root, grouped per project slug.
 - Existing tests are never deleted, skipped, or weakened; test changes ride
   as separate reviewed commits. Bugfix = failing test FIRST, then fix
   (**REQUIRED SUB-SKILL:** use `test-driven-development` when writing tests).

@@ -2,15 +2,21 @@
 
 ## Directory layout per run
 
+Everything a run writes lives under the WORKERS ROOT (injected as
+`{{ULTRA_WORKERS}}` by the installer) — never next to the target project.
+Git branches stay in the project's own `.git`; only folders move out.
+
 ```
-autoresearch/<tag>/
-  program.md          # filled copy of program-template.md (human-approved)
-  tasks/              # one file per task; status lives in the FILENAME
-    <id>.queued.md
-    <id>.claimed-<worker>.md
-    <id>.proposed-<worker>.md
-    <id>.integrated.md | <id>.discarded.md | <id>.crashed.md
-  results.tsv         # karpathy-format ledger (never committed)
+{{ULTRA_WORKERS}}/<project-slug>/
+  <tag>-ar/               # everything this research writes
+    program.md            # filled copy of program-template.md (human-approved)
+    tasks/                # one file per task; status lives in the FILENAME
+      <id>.queued.md
+      <id>.claimed-<worker>.md
+      <id>.proposed-<worker>.md
+      <id>.integrated.md | <id>.discarded.md | <id>.crashed.md
+    results.tsv           # karpathy-format ledger (never committed)
+  <tag>-wt-1/ ... <tag>-wt-N/   # worker worktrees (git worktree add)
 ```
 
 ## Task file
@@ -48,7 +54,8 @@ green tests).
 
 1. `Move-Item` the next `.queued.md` you can take (respect your area lock from
    the orchestrator) to `.claimed-<you>.md`.
-2. Work in YOUR worktree only: `git worktree add ../<repo>-wt-<worker>` once,
+2. Work in YOUR worktree only: `git worktree add
+   {{ULTRA_WORKERS}}/<project-slug>/<tag>-wt-<worker>` once,
    then branch `ar/<tag>/<taskid>` per task. Never touch the main checkout.
 3. Make the change, run Verify until green, commit on the branch.
 4. Rename to `.proposed-<you>.md` and report via send_message:

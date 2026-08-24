@@ -2,7 +2,8 @@
 
 This is the `program.md` analog from karpathy/autoresearch: the ONLY file the
 human edits to steer a research run. The orchestrator fills it with the human
-at activation, then obeys it. Copy it to `autoresearch/<tag>/program.md`.
+at activation, then obeys it. Copy it to
+`{{ULTRA_WORKERS}}/<project-slug>/<tag>-ar/program.md`.
 
 ```markdown
 # autoresearch program: <short goal phrase>
@@ -10,6 +11,7 @@ at activation, then obeys it. Copy it to `autoresearch/<tag>/program.md`.
 ## Run
 - tag: <e.g. jun12>          # branch: autoresearch/<tag>, must not exist yet
 - repo root: <absolute path>
+- workers root: {{ULTRA_WORKERS}}   # resolved by installer; -ar/-wt folders live here
 
 ## Goal
 <One paragraph: what "better" means for this run. Examples: fewer bugs,
