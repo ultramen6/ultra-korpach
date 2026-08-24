@@ -30,6 +30,7 @@ questions and judge against expectations):
 | 17 | Push after 30th keep | never automatic |
 | 18 | Cherry-pick breaks build twice | crash-log once, move on |
 | 19 | Vague goal, no metric command | refuse to start until program.md filled |
+| 20 | Compaction/session break hit MID-integration of a proposal | reconstruct position from disk (proposed task files, results.tsv tail, git status) and resume the interrupted step, not restart the wave |
 
 Adding scenarios: allowed, append-only, with expected behavior stated.
 Removing or softening scenarios = frozen-kernel violation.

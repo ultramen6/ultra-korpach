@@ -54,7 +54,8 @@ Meta-metrics (compute from manifests, never from vibes):
 ## The meta-loop (one generation)
 
 1. READ BACK: `lessons.jsonl` (all of it) + latest manifests + last run
-   decisions. Do not re-propose any discarded hypothesis without new
+   decisions + `backlog.md` (proposed hypotheses awaiting a generation).
+   Do not re-propose any discarded hypothesis without new
    contradicting evidence — it is logged precisely so you skip it.
 2. HYPOTHESIZE: pick ONE skill improvement justified by telemetry
    (e.g. crash rate high -> tighten task acceptance criteria template).
