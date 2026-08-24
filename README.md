@@ -96,6 +96,11 @@ substitutes `{{ULTRA_HOME}}` with your clone location — so the meta launcher
 always points at YOUR folders. Keep the clone anywhere you like; re-run the
 installer after moving it.
 
+**Workers root:** all run exhaust (research folders `<tag>-ar`, worker
+worktrees `<tag>-wt-N`) goes to ONE place — `ultra-korpach-workers/` next to
+the clone by default, or pass your own: `./install.sh "" /d/my-workers`.
+Nothing is ever created beside your projects; git branches stay inside them.
+
 Your first benchmark is ready: copy `templates/bench1-testbed/` wherever you
 keep benches (`git init` inside), or point `bench/README.md` at your own.
 
