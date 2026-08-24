@@ -1,9 +1,17 @@
 ---
 name: auto-research
-description: Use when the human asks for continuous autonomous improvement or research cycles over a project's code — polishing, optimizing, hunting bugs, raising coverage, hardening infrastructure — especially across many iterations or overnight-style runs, or when referencing Karpathy's autoresearch approach.
+description: Use when the human asks for continuous autonomous improvement or research cycles over a project's code — polishing, optimizing, hunting bugs, raising coverage, hardening infrastructure — especially across many iterations or overnight-style runs. Trigger names include auto-research, autoresearch, ультра-корпач, ультракорпач, ultra-korpach, скилл Карпатого.
 ---
 
 # auto-research
+
+## Invocation names
+
+This skill answers to: "auto-research", "autoresearch", "ультра-корпач",
+"ультракорпач", "ultra-korpach", "скилл Карпатого". If the human says МЕТА-
+versions ("мета-ультракорпач", "meta-ultra-korpach") or asks to improve /
+polish THIS skill itself — stop: that is the separate `auto-research-meta`
+skill's job, not yours.
 
 ## Overview
 
