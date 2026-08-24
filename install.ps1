@@ -18,9 +18,10 @@ Write-Host "Installing into: $SkillsDir  (ULTRA_HOME=$ultraHome)"
 foreach ($name in @("auto-research", "auto-research-meta")) {
   $dst = Join-Path $SkillsDir $name
   New-Item -ItemType Directory -Force $dst | Out-Null
-  $text = Get-Content "$root\$name\SKILL.md" -Raw
+  # explicit UTF-8 read/write: default ANSI decoding corrupts non-ASCII text
+  $text = [System.IO.File]::ReadAllText("$root\$name\SKILL.md", [System.Text.Encoding]::UTF8)
   $text = $text.Replace("{{ULTRA_HOME}}", $ultraHome)
-  Set-Content (Join-Path $dst "SKILL.md") $text -Encoding utf8
+  [System.IO.File]::WriteAllText((Join-Path $dst "SKILL.md"), $text, (New-Object System.Text.UTF8Encoding($false)))
   if (Test-Path "$root\$name\references") {
     New-Item -ItemType Directory -Force (Join-Path $dst "references") | Out-Null
     Copy-Item "$root\$name\references\*" (Join-Path $dst "references") -Force
