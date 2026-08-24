@@ -80,6 +80,33 @@ Workers: 10. Бюджет: <N поколений | бесконечно>.
 Кандидат runs\<тег> принят. Обнови установленный скилл.
 ```
 
+## Adapt it to YOUR setup
+
+Everything is portable — no hardcoded paths:
+
+```bash
+git clone https://github.com/<owner>/ultra-korpach.git
+cd ultra-korpach
+./install.sh            # or: pwsh ./install.ps1
+```
+
+The installer auto-detects your harness skills dir (`~/.dsh/skills`,
+`~/.claude/skills`, `~/.agents/skills`) or takes an explicit path, and
+substitutes `{{ULTRA_HOME}}` with your clone location — so the meta launcher
+always points at YOUR folders. Keep the clone anywhere you like; re-run the
+installer after moving it.
+
+Your first benchmark is ready: copy `templates/bench1-testbed/` wherever you
+keep benches (`git init` inside), or point `bench/README.md` at your own.
+
+## Community optimization pool
+
+Other setups catch different failures — share yours. Scenario pools live in
+`community/<nick>/scenarios.md`; the maintainer mines them like the meta-cell
+mines telemetry and promotes good probes upstream **with credit**. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the PR rules (frozen kernel untouchable,
+scenarios append-only, evidence beats opinion) and the PR template checklist.
+
 ## FAQ
 
 **Мне надо вручную клонировать/копировать что-то перед запуском?**

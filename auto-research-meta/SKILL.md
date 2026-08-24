@@ -5,9 +5,11 @@ description: Use when the human invokes мета-ультракорпач, ме�
 
 # auto-research-meta
 
-Thin launcher for the META-researcher role. Your role document lives at:
+Thin launcher for the META-researcher role. Your role document lives at
+(substitute `{{ULTRA_HOME}}` with this repository's clone location — the
+installer does this for you):
 
-`C:\Users\user\code\AI_Any\ultra-korpach\auto-research-meta\INSTRUCTION.md`
+`{{ULTRA_HOME}}/auto-research-meta/INSTRUCTION.md`
 
 ## Activation procedure
 
@@ -20,5 +22,6 @@ Thin launcher for the META-researcher role. Your role document lives at:
 
 ## Boundaries reminder (full text lives in INSTRUCTION.md)
 
-Never edit the installed skill at `~\.dsh\skills\auto-research\`; never write
-inside combat projects; promotion only on explicit human command.
+Never edit the installed skill at your harness's installed
+`auto-research` skill location; never write inside combat projects;
+promotion only on explicit human command.
