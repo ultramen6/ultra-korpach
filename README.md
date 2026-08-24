@@ -71,7 +71,7 @@ Workers: 10. Бюджет: <N поколений | бесконечно>.
 
 Мета:
 ```
-Прочитай C:\Users\user\code\AI_Any\ultra-korpach\auto-research-meta\INSTRUCTION.md —
+Прочитай {{ULTRA_HOME}}\auto-research-meta\INSTRUCTION.md —
 ты мета-ресерчер. Боевые прогоны вот: <пути к проектам или autoresearch-папкам>.
 ```
 
