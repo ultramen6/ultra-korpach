@@ -30,9 +30,15 @@ faster hot path, higher coverage, cleaner modules.>
   code -> keep.
 
 ## Budget & pool
-- workers: <N>                # durable subagents, default 4
+- mode: <simple | turbo>      # simple = 10 workers, wave rhythm; turbo =
+                              # 30 workers kept busy nonstop, freed worker
+                              # reloads instantly, tasks estimated >3 min
+                              # get helpers
+- workers: <N>                # durable subagents; simple default 10,
+                              # turbo default 30
 - task size target: <2-5 min each>
-- max waves: <K or "until stopped">
+- max waves: <K or "until stopped">   # in turbo this counts checkpoints
+                              # (integration rounds); there are no phases
 - stop if: <K_waves> consecutive waves with zero keeps (plateau)
 
 ## Judge policy
@@ -48,7 +54,11 @@ faster hot path, higher coverage, cleaner modules.>
 
 ## Safety
 - local commits on the run branch: yes, autonomous
-- push to remote: NEVER automatic
+- delivery: EVERY keep commit is pushed ALONE and IMMEDIATELY to
+  refs/heads/korpach/<tag> (fast-forward only, marker `[korpach <tag>] ...`
+  in the commit body); no batching, no squashing; other branches and --force:
+  NEVER; a failed push is logged and retried after the next keep — the loop
+  never blocks
 - if target IS the running harness process: kept work accumulates as commits,
   switching the live install stays a manual human step
 ```

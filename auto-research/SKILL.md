@@ -45,14 +45,29 @@ worktrees while a deterministic metric decides what survives.
 
 ## Pool and board
 
-- Spawn `workers: N` durable background subagents ONCE. Each owns one git
-  worktree (`git worktree add {{ULTRA_WORKERS}}/<project-slug>/<tag>-wt-<k>`)
-  and an area lock.
+Pick the MODE with the human at activation (`mode:` field in program.md):
+
+- **simple** — `workers: 10`, wave rhythm: triage writes a wave of tasks,
+  workers drain it, serial integration closes the wave, next wave opens.
+- **turbo** — `workers: 30` kept busy nonstop, continuous pipeline instead of
+  waves: the moment a worker frees up it loads the next task; zero idle
+  time; target = maximum keep-commits per wave/circle. A task estimated at
+  >3 minutes gets helpers: extra subagents take disjoint sub-pieces (failing
+  test, bench run, call-site map), report to the owning worker, who merges
+  their output into its own worktree and stays the single PROPOSED author.
+  Helpers never enter another agent's worktree.
+
+Both modes: spawn workers ONCE as durable background subagents. Each owns one
+git worktree (`git worktree add {{ULTRA_WORKERS}}/<project-slug>/<tag>-wt-<k>`)
+and an area lock.
+
 - Decompose zones into task files, `references/board-and-log.md` format:
   ONE reviewable diff, 2–5 minutes, acceptance criteria + verify command,
   status carried in the filename. Claim = rename; conflicts resolve themselves.
 - Anti-idle rule: a freed worker claims the next queued task immediately;
   board empty -> orchestrator refills (cross-review, scouting, next zone).
+  In turbo the queue stays deeper than the worker count at all times — a thin
+  board is an emergency, refill comes before integrating the next proposal.
 - Workers report `PROPOSED <id> branch=... evidence=...` via send_message.
 
 ## LOOP FOREVER (Karpathy steps, unchanged)
@@ -60,8 +75,9 @@ worktrees while a deterministic metric decides what survives.
 1. Triage -> write the next wave of granular task files.
 2. Workers self-claim, hack their worktree, verify green, propose a branch.
 3. Integrate SERIALLY (never parallel): cherry-pick onto `autoresearch/<tag>`,
-   run FULL guard suite + metric command. Improved -> keep commit;
-   equal/worse -> `git reset --hard`; unfixable crash -> log and move on.
+   run FULL guard suite + metric command. Improved -> keep commit, delivered
+   ALONE immediately (see Delivery); equal/worse -> `git reset --hard`;
+   unfixable crash -> log and move on.
 4. Append one `results.tsv` row per experiment (commit/score/status/description).
 5. Stop ONLY on program.md conditions: budgets exhausted or plateau
    (`stop-if` waves without keeps). Between waves spawn judges per
@@ -69,6 +85,27 @@ worktrees while a deterministic metric decides what survives.
 
 If stuck: re-read scope files, combine near-misses, try radical angles —
 never pause to ask the human "continue?".
+
+## Delivery — every keep ships alone
+
+No collecting keeps into batches, no squashing them into one patch. The
+moment a keep commit passes the gate:
+
+1. Its message body carries the marker line:
+   `[korpach <tag>] primary=<score> | guard=green`
+2. Push immediately, fast-forward only:
+   `git push origin autoresearch/<tag>:refs/heads/korpach/<tag>`
+   (first keep creates the remote branch; later keeps advance it).
+3. Allowed surface: create/update `refs/heads/korpach/*` ONLY. dev, prod,
+   foreign branches, `--force`, divergence-rewriting retries — NEVER.
+   `korpach/<tag>` is the delivery shelf for the human integrator: they
+   review the granular keeps and merge them onward (`--no-ff`) into dev/prod
+   or route urgent fixes to `hotfix/*`; the loop itself never touches those.
+4. Discards and crashes are never pushed: resets mean those commits do not
+   exist anywhere.
+5. Push failed (network/creds/diverged remote)? Log it in the journal, keep
+   integrating locally, retry on the next keep. The loop never blocks on
+   delivery.
 
 ## Hard rules
 
@@ -83,7 +120,9 @@ never pause to ask the human "continue?".
   (**REQUIRED SUB-SKILL:** use `test-driven-development` when writing tests).
 - All mutation happens in worker worktrees; the main checkout receives only
   integration commits. Deterministic gate beats any judge opinion.
-- `results.tsv` is never committed. Pushing is never automatic.
+- `results.tsv` is never committed. Pushing IS automatic but strictly scoped:
+  a lone fast-forward of `refs/heads/korpach/<tag>` right after each keep
+  commit, nothing else (see Delivery).
 - Target IS a live harness process -> kept commits accumulate normally, but
   switching the live install remains a manual human step.
 
@@ -96,6 +135,7 @@ never pause to ask the human "continue?".
 | Trusting worker-local green tests | Full guard suite at integration, always |
 | Pausing to ask permission | Autonomy is the product; stop conditions live in program.md |
 | Judge scored well, metric didn't move | Metric wins; judge is advisory |
+| Keeps collected into one batch push or patch | Every keep pushes alone, the moment it passes the gate |
 
 Full formats and protocols: `references/testing-protocol.md`,
 `references/board-and-log.md`, `references/judge-prompt.md`.

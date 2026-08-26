@@ -71,9 +71,26 @@ For each proposal in arrival order:
    `git cherry-pick` (or apply the diff of) the worker's branch.
 2. Run guard + metric commands.
 3. Improved? `git commit` stands -> task -> `.integrated.md`, append results.tsv
-   with status `keep`. Else: `git reset --hard` back -> `.discarded.md`, log
-   status `discard`. Crashed and not trivially fixable -> `.crashed.md`.
+   with status `keep`. Then deliver at once: marker
+   `[korpach <tag>] primary=<score> | guard=green` into the commit body, then
+   `git push origin autoresearch/<tag>:refs/heads/korpach/<tag>`
+   (fast-forward; failure -> journal it, retry after the next keep, never
+   force). Else: `git reset --hard` back -> `.discarded.md`, log status
+   `discard`. Crashed and not trivially fixable -> `.crashed.md`.
 4. Report keep/discard to the worker so it stops re-proposing that idea.
+
+## Turbo-mode extras (`mode: turbo`)
+
+- Queue depth stays above the active worker count at all times; when it
+  thins, the orchestrator refills BEFORE integrating the next proposal.
+- Reload-on-free: a worker that just reported PROPOSED claims the next
+  queued task immediately; verdicts catch up asynchronously.
+- Helpers for heavy tasks: a task estimated at >3 minutes gets helper
+  subagents on disjoint sub-pieces (failing test, bench, call-site map).
+  Helpers needing runnable code add their own `<tag>-h<k>` worktree under
+  the same workers root; they never enter another agent's worktree or touch
+  the board, report to the owning worker, and the owner merges their output
+  and remains the single PROPOSED author.
 
 ## results.tsv (inherited verbatim from karpathy/autoresearch)
 
