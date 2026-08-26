@@ -81,6 +81,11 @@ For each proposal in arrival order:
 
 ## Turbo-mode extras (`mode: turbo`)
 
+- Saturation accounting: the orchestrator tracks per-worker busy/idle state
+  every reload cycle. Idle worker time is treated as an orchestrator BUG and
+  fixed the same cycle: deeper backlog, task split, helpers. The pool grows
+  beyond 30 only while the serial integrator still drains proposals without
+  a growing queue — more workers behind a choked integrator just adds waste.
 - Queue depth stays above the active worker count at all times; when it
   thins, the orchestrator refills BEFORE integrating the next proposal.
 - Reload-on-free: a worker that just reported PROPOSED claims the next

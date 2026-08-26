@@ -55,7 +55,11 @@ Pick the MODE with the human at activation (`mode:` field in program.md):
   >3 minutes gets helpers: extra subagents take disjoint sub-pieces (failing
   test, bench run, call-site map), report to the owning worker, who merges
   their output into its own worktree and stays the single PROPOSED author.
-  Helpers never enter another agent's worktree.
+  Helpers never enter another agent's worktree. Saturation is tracked, not
+  assumed: the orchestrator knows every worker's state each cycle, and any
+  idle worker-minute is fixed the SAME cycle (refill, split, helpers).
+  While the serial integrator still drains proposals without a growing
+  queue, the pool may grow beyond 30 on demand.
 
 Both modes: spawn workers ONCE as durable background subagents. Each owns one
 git worktree (`git worktree add {{ULTRA_WORKERS}}/<project-slug>/<tag>-wt-<k>`)
